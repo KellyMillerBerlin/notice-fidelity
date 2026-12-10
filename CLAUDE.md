@@ -38,4 +38,9 @@ A plain-language checker for public notices. In v1 the user pastes an original n
 - Running `git push` or anything that changes the remote repo
 
 ## Commands
-(To be added once the skeleton exists.)
+- Install/sync deps: `uv sync`
+- Run tests: `uv run pytest`
+- Lint: `uv run ruff check`
+- Format check: `uv run ruff format --check`
+- Type check: `uv run mypy`
+- Run locally: `uv run uvicorn notice_fidelity.main:app --reload`
