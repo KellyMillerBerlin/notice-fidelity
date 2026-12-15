@@ -18,6 +18,9 @@ A plain-language checker for public notices. In v1 the user pastes an original n
 - Keep tasks small and do only what was asked. If you notice something else worth doing, mention it; don't do it.
 - Tests ship with every feature. A change isn't done until `pytest`, `ruff check`, and `mypy` all pass.
 - Briefly explain non-obvious choices. The owner is learning and reviews every diff.
+- Never weaken a check to make it pass: don't loosen, skip or delete tests,
+  lint rules, type checks, accessibility rules or CI steps. If a check seems
+  wrong, stop and explain why.
 
 ## Accessibility (non-negotiable: WCAG 2.2 AA)
 - Semantic HTML: `lang`, `<title>`, one `<h1>`, `<main>`, proper landmarks
