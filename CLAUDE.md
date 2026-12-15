@@ -39,6 +39,7 @@ A plain-language checker for public notices. In v1 the user pastes an original n
 
 ## Commands
 - Install/sync deps: `uv sync --locked`
+- Install the test browser (once, after sync): `uv run playwright install chromium`
 - Run tests: `uv run pytest`
 - Lint: `uv run ruff check`
 - Format check: `uv run ruff format --check`

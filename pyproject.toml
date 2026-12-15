@@ -15,8 +15,10 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "axe-playwright-python>=0.1.10",
     "httpx2>=2.18.1",
     "mypy>=2.4.1",
+    "playwright>=1.66.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -30,6 +32,12 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+
+# axe-playwright-python ships no type hints (no py.typed). Scope the exception
+# to that package only; strict mode stays on for everything else.
+[[tool.mypy.overrides]]
+module = ["axe_playwright_python.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
