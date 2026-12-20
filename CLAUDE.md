@@ -1,13 +1,11 @@
 # notice-fidelity
 
 ## What this is
-A plain-language checker for public notices. In v1 the user pastes an original notice and a revised version. The tool scores readability and checks whether the must-preserve facts survived the rewrite: dates (including deadlines), dollar amounts, and eligibility rules.
+A plain-language checker for public notices. In v1 the user pastes an original notice and a revised version. The tool scores readability and checks whether the must-preserve facts survived the rewrite: dates, amounts, deadlines, eligibility rules, required actions, legal obligations.
 
 - Verification is the core product. Prioritize it over everything else.
 - Generating rewrites is a stretch goal. Don't build it unless asked.
-- v1.1 (not now) adds two fact types: required actions and legal obligations.
-- v2 (not now) will run the same check on translations.
-- Design the facts schema so v1.1 and v2 fit without a redesign: new fact types can be added, and nothing in it is English-specific.
+- v2 (not now) will run the same check on translations. Keep the facts schema reusable and not English-specific.
 
 ## Stack
 - Python 3.13, FastAPI, server-rendered HTML
@@ -52,4 +50,4 @@ A plain-language checker for public notices. In v1 the user pastes an original n
 - Run locally: `uv run uvicorn notice_fidelity.main:app --reload`
 
 ## Other
-- uv's version must match in three places: your local install, `.github/workflows/ci.yml`, and the `UV_VERSION` environment variable in the Render dashboard. The Render value is set by hand, not in the repo, so update it there too whenever you upgrade uv.
+- When upgrading uv locally, update the version in ci.yml"
